@@ -1,0 +1,29 @@
+ARCHIVED: Original annual-data verification before gram conversion, XGBoost activation and class renaming.
+The output below is historical and does not describe the current application.
+Current metrics: reports/model_evaluation.csv; current tests: target/surefire-reports/.
+
+data/raw/gold_annual.csv | 50 annual observations | 1976 to 2025
+Random Walk          validation MAE   156.40 | test MAE   334.40
+Linear Regression    validation MAE   136.67 | test MAE   284.99
+KNN                  validation MAE   181.78 | test MAE   356.32
+Random Forest        validation MAE   150.79 | test MAE   307.70
+Gradient Boosting    validation MAE   139.15 | test MAE   348.57
+Selected: Linear Regression
+XGBoost4J not installed; use Maven profile -Pxgboost. Pure Java Gradient Boosting is a separate model.
+Offline annual dataset; download monthly history for more observations.
+Price-only features; downloaded economic indicators are not model inputs in this version.
+2027 annual average: $4,878.84/oz (Linear Regression)
+data/raw/gold_annual.csv | 50 annual observations | 1976 to 2025
+Random Walk          validation MAE   156.40 | test MAE   334.40
+Linear Regression    validation MAE   136.67 | test MAE   284.99
+KNN                  validation MAE   181.78 | test MAE   356.32
+Random Forest        validation MAE   150.79 | test MAE   307.70
+Gradient Boosting    validation MAE   139.15 | test MAE   348.57
+Selected: Linear Regression
+XGBoost4J not installed; use Maven profile -Pxgboost. Pure Java Gradient Boosting is a separate model.
+Offline annual dataset; download monthly history for more observations.
+Price-only features; downloaded economic indicators are not model inputs in this version.
+2030 annual average: $6,374.06/oz (Linear Regression)
+
+Verification: javac 21 compilation passed; saved snapshot reloaded without rewriting it.
+Dashboard JavaScript syntax check passed.

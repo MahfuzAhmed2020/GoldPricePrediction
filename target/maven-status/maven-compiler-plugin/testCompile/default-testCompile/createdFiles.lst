@@ -1,0 +1,3 @@
+com\gold\prediction\api\ApiDocumentationTest.class
+com\gold\prediction\training\XGBoostPriceChangeModelTest.class
+com\gold\prediction\training\GoldPriceForecastEngineTest.class

@@ -1,0 +1,7 @@
+C:\Users\mahfu\Desktop\Ollama_All\GoldPricePrediction\src\main\java\com\gold\prediction\api\GoldPriceApiController.java
+C:\Users\mahfu\Desktop\Ollama_All\GoldPricePrediction\src\main\java\com\gold\prediction\GoldPricePredictionApplication.java
+C:\Users\mahfu\Desktop\Ollama_All\GoldPricePrediction\src\main\java\com\gold\prediction\training\GoldPriceCommandLine.java
+C:\Users\mahfu\Desktop\Ollama_All\GoldPricePrediction\src\main\java\com\gold\prediction\training\GoldPriceDataLoader.java
+C:\Users\mahfu\Desktop\Ollama_All\GoldPricePrediction\src\main\java\com\gold\prediction\training\GoldPriceForecastEngine.java
+C:\Users\mahfu\Desktop\Ollama_All\GoldPricePrediction\src\main\java\com\gold\prediction\training\PriceChangeModelFactory.java
+C:\Users\mahfu\Desktop\Ollama_All\GoldPricePrediction\src\main\java\com\gold\prediction\training\XGBoostPriceChangeModel.java

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><!-- Page metadata, responsive viewport and dashboard stylesheet. -->
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GoldScope | Gold price forecasts</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Top information strip and application branding. -->
+    <div class="utility-bar"><span>Up to 100 years of perspective. One clear view.</span><span>USD per gram &middot; Local
+            forecasting lab</span></div>
+    <div class="brand-bar"><a class="brand" href="#" aria-label="GoldScope home"><span class="brand-mark"
+                aria-hidden="true">G</span>GoldScope<span class="brand-tag">FORECAST LAB</span></a><span
+            class="local-badge">Runs on your computer</span></div>
+    <!-- Section links scroll within this page; API docs opens Swagger UI in a new tab or window. -->
+    <nav class="main-nav" aria-label="Main navigation"><a href="#predictSection">Predict a price</a><a
+            href="#historySection">Explore history</a><a href="#evaluationSection">Compare models</a><a
+            href="#trainingSection">Data &amp; training</a><a href="/swagger-ui.html" target="_blank" rel="noopener noreferrer">API docs</a></nav>
+    <main>
+        <!-- Introductory banner and shortcut to the prediction form. -->
+        <header class="hero">
+            <div>
+                <p class="eyebrow">YOUR GOLD RESEARCH STARTS HERE</p>
+                <h1>A brighter view<br>of gold prices.</h1>
+                <p>Explore up to a century of history, compare forecasting models<br class="desktop-break"> and estimate an
+                    annual price. All in USD per gram.</p><a class="hero-link" href="#predictSection">Build your
+                    forecast <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            <div class="hero-ticket"><span>ONE SIMPLE UNIT</span><strong>USD<span>/ gram</span></strong>
+                <p>Historical context.<br>Clearer comparisons.</p><small>Experimental estimates &middot; No live
+                    quotes</small>
+            </div>
+        </header>
+        <!-- script.js fills these summary values from /api/status and /api/history. -->
+        <div class="stats">
+            <section><small>Observations</small><strong id="count">—</strong><span id="period">Loading…</span></section>
+            <section><small>Selected model</small><strong id="best">—</strong><span>Lowest validation MAE</span>
+            </section>
+            <section><small>Latest observed price (USD/g)</small><strong id="latest">—</strong><span
+                    id="latestDate">—</span></section>
+        </div>
+        <div class="grid"><!-- Forecast controls and the annual average result, displayed in USD per gram. -->
+            <section id="predictSection" class="prediction-card">
+                <div class="section-heading"><span class="step-badge">01</span>
+                    <div>
+                        <p class="eyebrow">LOOK AHEAD</p>
+                        <h2>Build your forecast</h2>
+                    </div>
+                </div><!-- JavaScript sets the allowed year range, loads model options and submits to /api/predict. -->
+                <form id="forecast"><label for="year">Calendar year</label><input id="year" type="number"
+                        required><label for="model">Model</label><select id="model">
+                        <option value="auto">Automatic selection</option>
+                    </select><button id="predict" type="submit" disabled>Predict gold price</button></form>
+                <!-- The live region announces prediction results to assistive technology. -->
+                <div id="result" aria-live="polite"><small class="result-label">YOUR ANNUAL AVERAGE ESTIMATE &middot;
+                        USD/g</small><strong id="price">—</strong>
+                    <p id="detail">Select a year and model.</p>
+                </div>
+            </section><!-- Historical prices chart with an inclusive From/To period filter. -->
+            <section id="historySection">
+                <div class="section-heading"><span class="step-badge">02</span>
+                    <div>
+                        <p class="eyebrow">THE BIG PICTURE</p>
+                        <h2>Historical prices</h2>
+                    </div>
+                </div><!-- Month inputs filter observations; script.js switches to year inputs for annual data. -->
+                <div class="history-filters">
+                    <div><label for="historyFrom">From</label><input id="historyFrom" type="month"></div>
+                    <div><label for="historyTo">To</label><input id="historyTo" type="month"></div>
+                </div><!-- Restore the full available history range. --><button id="historyReset" class="secondary"
+                    type="button">Show all history</button>
+                <p class="muted" id="historyNote"></p>
+                <p class="muted" id="chartHelp">Hover or touch to inspect prices. Focus the chart and use Left/Right
+                    arrows, Home or End.</p>
+                <!-- JavaScript draws the SVG and handles pointer inspection and keyboard navigation. --><svg id="chart"
+                    viewBox="0 0 640 280" role="group" tabindex="0"
+                    aria-label="Interactive historical gold prices in dollars per gram"
+                    aria-describedby="chartHelp chartValue"></svg><!-- Selected observation details and source information are populated dynamically. -->
+                <p id="chartValue" role="status" aria-live="polite"></p>
+                <p class="muted" id="source">—</p>
+            </section>
+        </div>
+        <!-- One-period-ahead validation and test errors for comparing forecasting models. -->
+        <section id="evaluationSection">
+            <div class="section-heading"><span class="step-badge">03</span>
+                <div>
+                    <p class="eyebrow">COMPARE THE METHODS</p>
+                    <h2>Model evaluation</h2>
+                </div>
+            </div>
+            <p class="muted">Chronological validation and held-out testing, one period ahead. Errors are in USD per
+                gram. Lower error is better. The model with the lowest validation MAE is selected automatically.</p>
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Validation MAE</th>
+                            <th>Validation RMSE</th>
+                            <th>Test MAE</th>
+                            <th>Test RMSE</th>
+                        </tr>
+                    </thead>
+                    <!-- JavaScript inserts metric rows and highlights the model with the lowest validation MAE. -->
+                    <tbody id="metrics"></tbody>
+                </table>
+            </div>
+        </section>
+        <!-- Training actions call the API; economic indicators are aligned to prices and used during retraining. -->
+        <section id="trainingSection">
+            <div class="section-heading"><span class="step-badge">04</span>
+                <div>
+                    <p class="eyebrow">KEEP YOUR DATA CURRENT</p>
+                    <h2>Dataset and training</h2>
+                </div>
+            </div>
+            <p>Models use up to the latest 100 years of available gold history (up to 1,200 monthly observations). Download
+                monthly history and retrain to refresh the dataset; shorter datasets show a warning.</p>
+            <!-- Buttons remain disabled until initial loading completes and while an action is running. -->
+            <div class="actions"><button id="train" disabled>Train local data</button><button id="download"
+                    class="secondary" disabled>Download monthly data + retrain</button><button id="indicators"
+                    class="secondary" disabled>Download indicators + retrain</button></div>
+            <!-- JavaScript displays action progress, completion messages, errors and model warnings here. -->
+            <p id="message" role="status" aria-live="polite"></p>
+            <ul id="warnings"></ul>
+        </section>
+        <!-- Explain the experimental nature of the forecasts. -->
+        <footer>Educational forecasts only. Long-horizon estimates are highly uncertain. No investment advice or live
+            trading quotes.</footer>
+    </main><!-- Load behavior after the page elements exist. Keep element IDs aligned with script.js. -->
+    <script src="script.js"></script>
+</body>
+
+</html>
